@@ -1,0 +1,64 @@
+site_name: SC220-80 Kullanım ve Servis Rehberi
+site_description: SC220-80 makinesi için kullanım ve servis rehberi
+site_url: https://hm-info.github.io/sc220-80/
+
+docs_dir: docs
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: tr
+  features:
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: blue-grey
+      accent: blue-grey
+
+nav:
+  - Türkçe:
+      - Başlangıç: index.md
+      - İşleme ve Kertme:
+          - Kertme ayarı ve kalibrasyonu: endmilling_calibration_tr.md
+      - Yükleme ve Baskılar:
+          - Yükleme baskı modu 5: load_clamp_mode5_tr.md
+      - Sistem ve Devreye Alma:
+          - PLC bellek ayarı ve makine tanımları: system_setup_tr.md
+  - English:
+      - Getting Started: home-en.md
+      - Machining & End Milling:
+          - End milling setup & calibration: endmilling_calibration_en.md
+      - Loading & Clamps:
+          - Loading clamp mode 5: load_clamp_mode5_en.md
+      - System & Commissioning:
+          - PLC memory & machine definitions: system_setup_en.md
+
+use_directory_urls: false
+
+plugins:
+  - search
+
+markdown_extensions:
+  - md_in_html
+  - tables
+  - attr_list
+  - admonition
+
+hooks:
+  - hooks/pdf_export.py
+  - hooks/navigation.py
+
+extra:
+  alternate:
+    - name: Türkçe
+      link: index.html
+      lang: tr
+    - name: English
+      link: home-en.html
+      lang: en
+
+extra_css:
+  - stylesheets/guide.css
+  - stylesheets/downloads.css
